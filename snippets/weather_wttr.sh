@@ -27,6 +27,7 @@ declare -A WWO_CODE=(
     ["119"]="Cloudy"
     ["122"]="VeryCloudy"
     ["143"]="Fog"
+    ["149"]="Fog"
     ["176"]="LightShowers"
     ["179"]="LightSleetShowers"
     ["182"]="LightSleet"
@@ -79,6 +80,7 @@ declare -A WWO_ZH_CN=(
     ["119"]="多云"
     ["122"]="阴"
     ["143"]="轻雾"
+    ["149"]="雾"
     ["176"]="局部下小雨"
     ["179"]="局部下小雪"
     ["182"]="局部有雨夹雪"
@@ -218,7 +220,7 @@ tee "${WEATHER_HTML}" >/dev/null <<-'EOF'
 		<style type="text/css">
 			body {
 				background: black;
-				color: #bbbbbb;
+				color: #ffffff;
 			}
 
 			table {
@@ -239,10 +241,10 @@ tee "${WEATHER_HTML}" >/dev/null <<-'EOF'
 			}
 
 			.ef118 { color: #87ff00; }
-			.ef220 { color: #ffd700; }
-			.ef226 { color: #ffff00; }
-			.weekday { color: #ab47bc; }
-			.date { color: #42a5f5; }
+			.ef220 { color: #ff7200; }
+			.ef226 { color: #ff7200; }
+			.weekday { color: #00ff00; }
+			.date { color: #16e2c5; }
 
 			.colwidth { width: 90px; }
 			.bordersolid { border: 1px solid rgb(200, 200, 200); }
