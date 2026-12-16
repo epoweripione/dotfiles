@@ -536,6 +536,21 @@ Set-Alias getudp GetUDPAll -option AllScope
 
 Set-Alias pipUpdateAll UpdateOutdatedPipPackages -option AllScope
 
+# [add aria2-next support](https://github.com/ScoopInstaller/Scoop/issues/6780)
+if($env:SCOOP) {
+    $SCOOP_ROOT = $env:SCOOP
+} else {
+    $SCOOP_ROOT = "$env:USERPROFILE\scoop"
+}
+
+if (-Not (Test-Path "$SCOOP_ROOT\apps\aria2\current\aria2c.exe")) {
+    if (Test-Path "$SCOOP_ROOT\apps\aria2-next\current\aria2-next.exe") {
+        New-Item -ItemType Directory -Path "$SCOOP_ROOT\apps\aria2" -Force -ErrorAction SilentlyContinue | Out-Null
+        New-Item -ItemType Junction -Path "$SCOOP_ROOT\apps\aria2\current" -Target "$SCOOP_ROOT\apps\aria2-next\current" -ErrorAction SilentlyContinue | Out-Null
+        New-Item -ItemType HardLink -Path "$SCOOP_ROOT\apps\aria2-next\current\aria2c.exe" -Target "$SCOOP_ROOT\apps\aria2-next\current\aria2-next.exe" -ErrorAction SilentlyContinue | Out-Null
+    }
+}
+
 # https://github.com/ajeetdsouza/zoxide
 if (Get-Command "zoxide" -ErrorAction SilentlyContinue) {
     Invoke-Expression (& {
