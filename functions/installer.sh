@@ -720,6 +720,7 @@ function App_Installer_Download() {
     local download_url=$1
     local download_filename=$2
     local workdir
+    local aria2_dir aria2_file
     local github_url="https://github.com"
 
     [[ -z "${download_url}" ]] && colorEcho "${FUCHSIA}Download URL${RED} can't empty!" && return 1
@@ -741,13 +742,19 @@ function App_Installer_Download() {
     # Download
     [[ -n "${GITHUB_DOWNLOAD_URL}" ]] && download_url="${download_url//${github_url}/${GITHUB_DOWNLOAD_URL}}"
     colorEcho "${BLUE}  From ${ORANGE}${download_url}"
-    axel "${AXEL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}" || curl "${CURL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}"
+    aria2_dir="$(dirname "${download_filename}")"
+    aria2_file="$(basename "${download_filename}")"
+    aria2-next -d "${aria2_dir}" -o "${aria2_file}" "${download_url}" || \
+        curl "${CURL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}" || \
+        axel "${AXEL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}"
     curl_rtn_code=$?
 
     if [[ ${curl_rtn_code} -gt 0 && -n "${GITHUB_DOWNLOAD_URL}" ]]; then
         download_url="${download_url//${GITHUB_DOWNLOAD_URL}/${github_url}}"
         colorEcho "${BLUE}  From ${ORANGE}${download_url}"
-        axel "${AXEL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}" || curl "${CURL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}"
+        aria2-next -d "${aria2_dir}" -o "${aria2_file}" "${download_url}" || \
+            curl "${CURL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}" || \
+            axel "${AXEL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}"
         curl_rtn_code=$?
     fi
 
@@ -759,6 +766,7 @@ function App_Installer_Download_Extract() {
     local download_url=$1
     local download_filename=$2
     local workdir=$3
+    local aria2_dir aria2_file
     local github_url="https://github.com"
     local curl_rtn_code
 
@@ -782,13 +790,19 @@ function App_Installer_Download_Extract() {
     # Download
     [[ -n "${GITHUB_DOWNLOAD_URL}" ]] && download_url="${download_url//${github_url}/${GITHUB_DOWNLOAD_URL}}"
     colorEcho "${BLUE}  From ${ORANGE}${download_url}"
-    axel "${AXEL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}" || curl "${CURL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}"
+    aria2_dir="$(dirname "${download_filename}")"
+    aria2_file="$(basename "${download_filename}")"
+    aria2-next -d "${aria2_dir}" -o "${aria2_file}" "${download_url}" || \
+        curl "${CURL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}" || \
+        axel "${AXEL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}"
     curl_rtn_code=$?
 
     if [[ ${curl_rtn_code} -gt 0 && -n "${GITHUB_DOWNLOAD_URL}" ]]; then
         download_url="${download_url//${GITHUB_DOWNLOAD_URL}/${github_url}}"
         colorEcho "${BLUE}  From ${ORANGE}${download_url}"
-        axel "${AXEL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}" || curl "${CURL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}"
+        aria2-next -d "${aria2_dir}" -o "${aria2_file}" "${download_url}" || \
+            curl "${CURL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}" || \
+            axel "${AXEL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}"
         curl_rtn_code=$?
     fi
 

@@ -245,6 +245,11 @@ if [[ ! -x "$(command -v axel)" ]]; then
     [[ -x "$(command -v snap)" ]] && sudo snap install axel
 fi
 
+# [Aria2 Next - Redefining the next generation of aria2](https://github.com/AnInsomniacy/aria2-next)
+if [[ ! -x "$(command -v aria2-next)" ]]; then
+    installPrebuiltBinary "aria2-next#AnInsomniacy/aria2-next##aria2-next"
+fi
+
 ## Install oh-my-zsh
 if [[ -d "$HOME/.oh-my-zsh" ]]; then
     colorEcho "${BLUE}Updating ${FUCHSIA}oh-my-zsh${BLUE}..."

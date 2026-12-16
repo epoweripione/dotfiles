@@ -202,13 +202,17 @@ while read -r TargetList; do
 
         [[ -n "${DOWNLOAD_DRYRUN}" ]] && continue
 
-        axel "${AXEL_DOWNLOAD_OPTS[@]}" -o "${WORKDIR}/${DOWNLOAD_FILENAME}" "${DOWNLOAD_URL}" || curl "${CURL_DOWNLOAD_OPTS[@]}" -o "${WORKDIR}/${DOWNLOAD_FILENAME}" "${DOWNLOAD_URL}"
+        aria2-next -d "${WORKDIR}" -o "${DOWNLOAD_FILENAME}" "${DOWNLOAD_URL}" || \
+            curl "${CURL_DOWNLOAD_OPTS[@]}" -o "${WORKDIR}/${DOWNLOAD_FILENAME}" "${DOWNLOAD_URL}" || \
+            axel "${AXEL_DOWNLOAD_OPTS[@]}" -o "${WORKDIR}/${DOWNLOAD_FILENAME}" "${DOWNLOAD_URL}"
         curl_download_status=$?
 
         if [[ ${curl_download_status} -gt 0 && "${DOWNLOAD_FROM_GITHUB}" == "Y" && -n "${GITHUB_DOWNLOAD_URL}" ]]; then
             DOWNLOAD_URL="${DOWNLOAD_URL//${GITHUB_DOWNLOAD_URL}/https://github.com}"
             colorEcho "${BLUE}  From ${ORANGE}${DOWNLOAD_URL}"
-            axel "${AXEL_DOWNLOAD_OPTS[@]}" -o "${WORKDIR}/${DOWNLOAD_FILENAME}" "${DOWNLOAD_URL}" || curl "${CURL_DOWNLOAD_OPTS[@]}" -o "${WORKDIR}/${DOWNLOAD_FILENAME}" "${DOWNLOAD_URL}"
+            aria2-next -d "${WORKDIR}" -o "${DOWNLOAD_FILENAME}" "${DOWNLOAD_URL}" || \
+                curl "${CURL_DOWNLOAD_OPTS[@]}" -o "${WORKDIR}/${DOWNLOAD_FILENAME}" "${DOWNLOAD_URL}" || \
+                axel "${AXEL_DOWNLOAD_OPTS[@]}" -o "${WORKDIR}/${DOWNLOAD_FILENAME}" "${DOWNLOAD_URL}"
             curl_download_status=$?
         fi
 

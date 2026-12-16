@@ -90,6 +90,7 @@ function goupRemoveUnuse() {
 function rbenvInstallRuby() {
     local RUBY_VERSION=$1
     local RUBY_MINOR_VERSION download_filename download_url
+    local aria2_dir aria2_file
 
     [[ -z "${RUBY_VERSION}" ]] && colorEcho "${RED}Ruby version can't empty!" && return 1
 
@@ -99,7 +100,11 @@ function rbenvInstallRuby() {
     download_filename="$(rbenv root)/cache/ruby-${RUBY_VERSION}.tar.gz"
 
     colorEcho "${BLUE}Downloading ${FUCHSIA}ruby ${RUBY_VERSION}${BLUE} from ${ORANGE}${download_url}..."
-    axel "${AXEL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}" || curl "${CURL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}"
+    aria2_dir="$(dirname "${download_filename}")"
+    aria2_file="$(basename "${download_filename}")"
+    aria2-next -d "${aria2_dir}" -o "${aria2_file}" "${download_url}" || \
+        curl "${CURL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}" || \
+        axel "${AXEL_DOWNLOAD_OPTS[@]}" -o "${download_filename}" "${download_url}"
     curl_rtn_code=$?
 
     if [[ ${curl_rtn_code} -eq 0 ]]; then

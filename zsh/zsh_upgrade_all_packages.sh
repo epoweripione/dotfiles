@@ -180,6 +180,7 @@ systemPackagesList=()
 if [[ -z "${AppAlwaysInstallList[*]}" ]]; then
     AppAlwaysInstallList=(
         "chsrc"
+        "aria2-next#AnInsomniacy/aria2-next##aria2-next"
         # "asdf"
         "mise"
         "as-tree"
