@@ -348,6 +348,11 @@ if [[ -d "$HOME/.dotnetup" ]]; then
     [[ ":$PATH:" != *":${DOTNETUP_ROOT}:"* ]] && export PATH=$PATH:${DOTNETUP_ROOT}:${DOTNETUP_ROOT}/tools
 fi
 
+# orca-server
+if [[ -d "/opt/orca-server/bin" ]]; then
+    [[ ":$PATH:" != *":/opt/orca-server/bin:"* ]] && export PATH=$PATH:/opt/orca-server/bin
+fi
+
 # Fix `bin` path in `PATH` environment variable
 FixSystemBinPath
 
