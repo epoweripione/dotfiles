@@ -87,6 +87,12 @@ if (-Not (Get-Command "scoop" -ErrorAction SilentlyContinue)) {
     # scoop install -g <app>
 }
 
+if($env:SCOOP) {
+    $SCOOP_ROOT = $env:SCOOP
+} else {
+    $SCOOP_ROOT = "$env:USERPROFILE\scoop"
+}
+
 if (Get-Command "scoop" -ErrorAction SilentlyContinue) {
     Write-Host "Installing apps using scoop..." -ForegroundColor Blue
 
@@ -130,6 +136,15 @@ if (Get-Command "scoop" -ErrorAction SilentlyContinue) {
         # scoop install aria2
         Write-Host "Installing aria2-next..." -ForegroundColor Blue
         scoop install aria2-next
+    }
+
+    # [add aria2-next support](https://github.com/ScoopInstaller/Scoop/issues/6780)
+    if (-Not (Test-Path "$SCOOP_ROOT\apps\aria2\current\aria2c.exe")) {
+        if (Test-Path "$SCOOP_ROOT\apps\aria2-next\current\aria2-next.exe") {
+            New-Item -ItemType Directory -Path "$SCOOP_ROOT\apps\aria2" -Force -ErrorAction SilentlyContinue | Out-Null
+            New-Item -ItemType Junction -Path "$SCOOP_ROOT\apps\aria2\current" -Target "$SCOOP_ROOT\apps\aria2-next\current" -ErrorAction SilentlyContinue | Out-Null
+            New-Item -ItemType HardLink -Path "$SCOOP_ROOT\apps\aria2-next\current\aria2c.exe" -Target "$SCOOP_ROOT\apps\aria2-next\current\aria2-next.exe" -ErrorAction SilentlyContinue | Out-Null
+        }
     }
 
     scoop config aria2-warning-enabled false
@@ -315,6 +330,7 @@ if (Get-Command "scoop" -ErrorAction SilentlyContinue) {
         # "v2rayn"
         "v2rayn-desktop"
         "xray"
+        "tailscale"
         # "lxrunoffline"
         "bulk-crap-uninstaller"
         "bulk-rename-utility"
@@ -662,6 +678,9 @@ if (Get-Command "flutter" -ErrorAction SilentlyContinue) {
     ## fix: Error: Unable to find git in your PATH
     # git config --global --add safe.directory "*"
 }
+
+## Start Tailscale with Windows by running:
+# reg import "$SCOOP_ROOT\apps\tailscale\current\add-startup.reg"
 
 ## Fix `fatal: index file corrupt`
 # Set-Location "$env:SCOOP\apps\scoop\current"; Remove-Item -Path .\.git\index -Recurse; git reset; git reset --hard; git pull
