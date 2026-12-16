@@ -41,6 +41,10 @@ AppConkyInstallList=(
 )
 InstallSystemPackages "" "${AppConkyInstallList[@]}"
 
+# [Conkio - A modern, fast and beautiful Conky theme manager](https://github.com/almezali/conkio)
+
+# [conky-manager-qt: GUI for managing Conky widgets with a modern UI](https://github.com/almezali/conky-manager-qt)
+
 if [[ ! -f "$HOME/conky-convert.lua" ]]; then
     curl "${CURL_DOWNLOAD_OPTS[@]}" -o "$HOME/conky-convert.lua" \
         "https://raw.githubusercontent.com/brndnmtthws/conky/master/extras/convert.lua"
@@ -87,7 +91,12 @@ fi
 #         chmod +x "/usr/local/bin/inix"
 # fi
 
-if [[ -s "$HOME/.config/conky/hybrid/hybrid.conf" ]]; then
+if [[ -f "${MY_SHELL_SCRIPTS:-$HOME/.dotfiles}/conf/conky/hybrid.conf" ]]; then
+    cp -f "${MY_SHELL_SCRIPTS:-$HOME/.dotfiles}/conf/conky/hybrid.conf" "$HOME/.config/conky/hybrid/hybrid.conf"
+    cp -f "${MY_SHELL_SCRIPTS:-$HOME/.dotfiles}/conf/conky/hybrid-rings.lua" "$HOME/.config/conky/hybrid/lua/hybrid-rings.lua"
+fi
+
+if [[ -f "$HOME/.config/conky/hybrid/hybrid.conf" ]]; then
     sed -i "s|home_dir = .*|home_dir = \"${HOME}\"|" "$HOME/.config/conky/hybrid/lua/hybrid-rings.lua"
 
     # lua_load
@@ -150,141 +159,27 @@ fi
 
 # wttr.in weather
 # Conky Objects: http://conky.sourceforge.net/variables.html
-tee "$HOME/.config/conky/hybrid/weather.conf" >/dev/null <<-'EOF'
-conky.config = {
-    background = false,
-    use_xft = true,
-    xftalpha = 0.8,
-    update_interval = 60.0,
-    total_run_times = 0,
-    temperature_unit = 'celsius',
+if [[ -f "${MY_SHELL_SCRIPTS:-$HOME/.dotfiles}/conf/conky/weather.conf" ]]; then
+    cp -f "${MY_SHELL_SCRIPTS:-$HOME/.dotfiles}/conf/conky/weather.conf" "$HOME/.config/conky/hybrid/weather.conf"
+    cp -f "${MY_SHELL_SCRIPTS:-$HOME/.dotfiles}/conf/conky/weather.lua" "$HOME/.config/conky/hybrid/lua/weather.lua"
 
-    own_window_class = 'Conky',
-    own_window = true,
-    own_window_type = 'normal',
-    own_window_transparent = true,
-    own_window_argb_visual = true,
-    own_window_argb_value = 0,
-    own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
-
-    alignment = 'bottom_left',
-
-    double_buffer = true,
-    minimum_width = 1000,
-    minimum_height = 500,
-
-    draw_shades = false,
-    draw_outline = false,
-    draw_borders = false,
-    draw_graph_borders = false,
-
-    stippled_borders = 8,
-    border_inner_margin = 4,
-    border_width = 1,
-
-    gap_x = 10,
-    gap_y = 10,
-
-    no_buffers = true,
-    uppercase = false,
-    
-    cpu_avg_samples = 12,
-    net_avg_samples = 2,
-    
-    use_spacer = 'none',
-    text_buffer_size = 256,
-    override_utf8_locale = true,
-
-    default_color = 'a8a8a8',
-    default_shade_color = 'darkgray',
-    default_outline_color = 'darkgray',
-
-    color2 = '3458eb'
-};
-
-conky.text = [[
-${texeci 3600 $HOME/.dotfiles/snippets/weather_wttr.sh >/dev/null}
-${image $HOME/.config/conky/hybrid/weather.png -p 0,0 -n}
-]]
-EOF
-
-tee "$HOME/.config/conky/hybrid/weather_mini.conf" >/dev/null <<-'EOF'
-conky.config = {
-    background = false,
-    use_xft = true,
-    xftalpha = 0.8,
-    update_interval = 60.0,
-    total_run_times = 0,
-    temperature_unit = 'celsius',
-
-    own_window_class = 'Conky',
-    own_window = true,
-    own_window_type = 'normal',
-    own_window_transparent = true,
-    own_window_argb_visual = true,
-    own_window_argb_value = 0,
-    own_window_hints = 'undecorated,below,sticky,skip_taskbar,skip_pager',
-
-    alignment = 'bottom_left',
-
-    double_buffer = true,
-    minimum_width = 350,
-    minimum_height = 450,
-
-    draw_shades = false,
-    draw_outline = false,
-    draw_borders = false,
-    draw_graph_borders = false,
-
-    stippled_borders = 8,
-    border_inner_margin = 4,
-    border_width = 1,
-
-    gap_x = 10,
-    gap_y = 10,
-
-    no_buffers = true,
-    uppercase = false,
-    
-    cpu_avg_samples = 12,
-    net_avg_samples = 2,
-    
-    use_spacer = 'none',
-    text_buffer_size = 256,
-    override_utf8_locale = true,
-
-    default_color = 'a8a8a8',
-    default_shade_color = 'darkgray',
-    default_outline_color = 'darkgray',
-
-    color2 = '3458eb'
-};
-
-conky.text = [[
-${texeci 3600 $HOME/.dotfiles/snippets/weather_wttr.sh >/dev/null}
-${image $HOME/.config/conky/hybrid/weather_mini.png -p 0,0 -n}
-]]
-EOF
-
-## [A Conky theme pack](https://github.com/closebox73/Leonis)
-# Git_Clone_Update_Branch "closebox73/Leonis" "$HOME/.conky/Leonis"
-if [[ -d "$HOME/.conky/Leonis/Regulus" ]]; then
-    cp -r "$HOME/.conky/Leonis/Regulus/" "$HOME/.conky/"
-
-    sed -i 's|~/.config/conky/|~/.conky/|g' "$HOME/.conky/Regulus/Regulus.conf"
-    [[ -n "${NETWORK_INTERFACE_DEFAULT}" ]] && \
-        sed -i "s/wlp9s0/${NETWORK_INTERFACE_DEFAULT}/g" "$HOME/.conky/Regulus/Regulus.conf"
-
-    # export OpenWeatherMap_Key="" && export OpenWeatherMap_CityID="" && OpenWeatherMap_LANG="zh_cn"
-    [[ -n "$OpenWeatherMap_Key" ]] && \
-        sed -i "s/api_key=.*/api_key=${OpenWeatherMap_Key}/" "$HOME/.conky/Regulus/scripts/weather.sh"
-
-    [[ -n "$OpenWeatherMap_CityID" ]] && \
-        sed -i "s/city_id=.*/city_id=${OpenWeatherMap_CityID}/" "$HOME/.conky/Regulus/scripts/weather.sh"
-
-    [[ -n "$OpenWeatherMap_LANG" ]] && \
-        sed -i "s/lang=en/lang=${OpenWeatherMap_LANG}/" "$HOME/.conky/Regulus/scripts/weather.sh"
+    sed -i "s|~/|${HOME}/|g" "$HOME/.config/conky/hybrid/weather.conf"
 fi
+
+if [[ -f "${MY_SHELL_SCRIPTS:-$HOME/.dotfiles}/conf/conky/weather_mini.conf" ]]; then
+    cp -f "${MY_SHELL_SCRIPTS:-$HOME/.dotfiles}/conf/conky/weather_mini.conf" "$HOME/.config/conky/hybrid/weather_mini.conf"
+    cp -f "${MY_SHELL_SCRIPTS:-$HOME/.dotfiles}/conf/conky/weather_mini.lua" "$HOME/.config/conky/hybrid/lua/weather_mini.lua"
+
+    sed -i "s|~/|${HOME}/|g" "$HOME/.config/conky/hybrid/weather_mini.conf"
+fi
+
+## [Alien - a modular themed set of conkys with 12 information categories](https://github.com/rew62/alien)
+# Git_Clone_Update_Branch "rew62/alien" "$HOME/.conky/alien"
+# cd "$HOME/.conky/alien" && ./configure-alien2.sh
+
+## [Distro Conky Themes - Beautiful and elegant conky themes](https://github.com/sniper1720/distro-conky-themes)
+# Git_Clone_Update_Branch "sniper1720/distro-conky-themes" "$HOME/.conky/distro-conky-themes"
+# cd "$HOME/.conky/distro-conky-themes" && ./setup.sh local
 
 # Conky Showcase
 # https://forum.manjaro.org/tag/conky
