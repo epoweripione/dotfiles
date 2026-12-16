@@ -61,7 +61,7 @@ fi
 # Install and run Commitizen locally
 if [[ "${INSTALLER_IS_INSTALL}" == "yes" && -x "$(command -v npx)" ]]; then
     # commitizen
-    ${NPM_INSTALL_CMD} commitizen conventional-changelog-cli conventional-changelog-cz-emoji-config --save-dev && \
+    ${NPM_INSTALL_CMD} commitizen conventional-changelog-cli --save-dev && \
         npx commitizen init cz-conventional-changelog --save-dev --save-exact
 
     # husky & commitlint
