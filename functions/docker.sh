@@ -181,6 +181,7 @@ function dockerRemoveUnuseMirrors() {
 }
 
 # [Configure Docker to use a proxy server](https://docs.docker.com/network/proxy/)
+# [Docker Proxy: Complete Guide for Corporate Firewalls](https://www.datacamp.com/tutorial/docker-proxy)
 # docker build --build-arg HTTP_PROXY="http://localhost.localdomain:7890" .
 # docker run --env HTTP_PROXY="http://localhost.localdomain:7890" redis
 # docker proxy
