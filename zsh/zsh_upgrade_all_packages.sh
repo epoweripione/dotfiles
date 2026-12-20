@@ -193,6 +193,8 @@ if [[ -z "${AppAlwaysInstallList[*]}" ]]; then
         "erdtree"
         "hurl#Orange-OpenSource/hurl#tar.gz#hurl*"
         "lnav"
+        # Lego - Let's Encrypt/ACME client and library written in Go
+        "lego#go-acme/lego#tar.gz#lego*"
         "magic-wormhole"
         # "nano"
         "fastfetch#fastfetch-cli/fastfetch#tar.gz#fastfetch*"
