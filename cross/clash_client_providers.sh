@@ -341,6 +341,9 @@ function formatYAMLFile() {
     # wireguard `ipv6` is a string
     sed -ri "/type:\s+wireguard,/ s/\"\[(${IPV6RegExp})\]\"/\"\1\"/g" "${subscribeFile}"
 
+    # wireguard reserved is a slice
+    sed -ri 's/reserved: ([^,\[\]]+),([^,\[\]]+),([^,\[\]]+)/reserved: [\1,\2,\3]/g' "${subscribeFile}"
+
     # 'public-key', `private-key`, 'short-id', `ip`
     sed -ri 's/public-key:\s+([^,"\{\}]+)/public-key: "\1"/g' "${subscribeFile}"
     sed -ri 's/private-key:\s+([^,"\{\}]+)/private-key: "\1"/g' "${subscribeFile}"
