@@ -1,10 +1,47 @@
-# Boot
-## boot status
+## Prepare the update beforehand
+- [Stable branch - BIG update BEST practice](https://forum.manjaro.org/t/info-stable-branch-big-update-best-practice/183788)
+
+If it has been a long time since your last update, you may want to refresh your pacman-keyring before running the actual update.
+
+1. Create a list of custom packages for later reference
+```bash
+pamac list --foreign > ~/alien-pkgs.txt
+```
+
+2. Remove all foreign packages
+```bash
+pamac remove $(pamac list --foreign --quiet)
+```
+
+3. Remove all orphans and other unneeded packages
+```bash
+pamac remove --orphans --unneeded
+```
+
+4. Optional: ensure the keyrings are up-to-date
+```bash
+sudo pacman -Syy manjaro-keyring archlinux-keyring
+```
+
+5. Optional: Run a simulated update
+```bash
+pamac update --dry-run
+```
+
+6. Looking good? Repeat the above without `--dry-run`
+```bash
+reboot
+```
+
+7. Consult the list of packages created in the first step and rebuild only those you really need
+
+## Boot
+### boot status
 ```bash
 sudo bootctl status
 ```
 
-## boot logs
+### boot logs
 ```bash
 journalctl --boot=-1 --priority=3
 journalctl -xb -p 1..3
